@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: theme(colors.bg);
+  color: theme(colors.ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Eyebrow / label utility — the monospace "engineered" accent */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: theme(colors.accent);
+}
+
+/* Accordion (<details>) — hide native marker, swap +/− on open */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+.acc-open {
+  display: none;
+}
+details[open] > summary .acc-open {
+  display: inline;
+}
+details[open] > summary .acc-closed {
+  display: none;
+}
