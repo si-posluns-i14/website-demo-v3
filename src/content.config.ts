@@ -26,6 +26,13 @@ export const sectionLabels = {
   research: "Research",
   careers: "Careers",
   journalClub: "Journal Club",
+  contact: "Contact",
+};
+
+// CONTACT subpage — map text verbatim
+export const contact = {
+  lead: "Email us at",
+  email: "operations@i14.ai",
 };
 
 // 1. HERO
@@ -141,7 +148,7 @@ export const closingCta = {
 // 10. FOOTER — exactly the five links the map lists
 export const footer = {
   links: [
-    { label: "Contact", href: "mailto:operations@i14.ai" },
+    { label: "Contact", href: "#/contact" },
     { label: "Careers", href: "#/careers" },
     { label: "Journal Club", href: "#/journal-club" },
     { label: "X (Twitter)", href: "https://x.com/i14labs" },
