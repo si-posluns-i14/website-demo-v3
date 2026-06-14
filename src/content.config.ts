@@ -19,15 +19,10 @@ export const site = {
 };
 
 // 1. HERO
-// Title has italic emphasis on "in" and "Mind".
 export const hero = {
-  titleLead: "AI with the Future ",
-  titleEm1: "in",
-  titleEm2: "Mind",
-  titleTail:
-    ": Continual learning infrastructure that anticipates the right action, solving problems that transformer models simply can't",
+  title: "AI with the Future in Mind",
   subtitle:
-    "Creating AI models that do meaningful work without destroying the planet",
+    "Continual learning infrastructure that anticipates the right action, solving problems that transformer models simply can't",
   cta: { label: "Get in touch", href: "mailto:operations@i14.ai" },
 };
 
