@@ -19,7 +19,7 @@ export default function JournalClub() {
     "mt-1.5 w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink outline-none transition-colors placeholder:text-ink/30 focus:border-steel";
 
   return (
-    <div className="mx-auto max-w-layout px-4 py-24">
+    <div className="py-12">
       <h2 className="text-3xl font-semibold tracking-tight">
         {journalClub.title}
       </h2>

@@ -1,4 +1,5 @@
-import { team } from "@/content.config";
+import { team, sectionLabels } from "@/content.config";
+import SectionLabel from "./SectionLabel";
 import simonDennis from "@/assets/team/simon-dennis.jpg";
 import tomMcleod from "@/assets/team/tom-mcleod.jpg";
 import massimoBardetti from "@/assets/team/massimo-bardetti.jpg";
@@ -16,6 +17,7 @@ const headshots: Record<string, string> = {
 export default function Team() {
   return (
     <div className="mx-auto max-w-layout px-4 py-24">
+      <SectionLabel>{sectionLabels.team}</SectionLabel>
       <h2 className="text-3xl font-semibold tracking-tight">{team.title}</h2>
       <p className="mt-4 max-w-2xl text-ink/60">{team.subtitle}</p>
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

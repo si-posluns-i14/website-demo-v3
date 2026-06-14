@@ -8,14 +8,24 @@
 export const site = {
   companyName: "i14",
   nav: [
-    { label: "Platform", href: "#section-3" },
-    { label: "How we work", href: "#section-4" },
-    { label: "Team", href: "#team" },
-    { label: "Careers", href: "#careers" },
-    { label: "Journal Club", href: "#journal-club" },
-    { label: "Contact", href: "mailto:operations@i14.ai" },
+    { label: "Home", href: "#" },
+    { label: "Platform", href: "#platform" },
+    { label: "How we work", href: "#how-we-work" },
+    { label: "Research", href: "#research" },
   ],
   primaryCta: { label: "Get in touch", href: "mailto:operations@i14.ai" },
+};
+
+// Tiny top-right labels per section
+export const sectionLabels = {
+  problemSolution: "Problem → Solution",
+  platform: "Platform",
+  howWeWork: "How we work",
+  security: "Security",
+  team: "Team",
+  research: "Research",
+  careers: "Careers",
+  journalClub: "Journal Club",
 };
 
 // 1. HERO
@@ -132,10 +142,10 @@ export const closingCta = {
 export const footer = {
   links: [
     { label: "Contact", href: "mailto:operations@i14.ai" },
-    { label: "Careers", href: "#careers" },
-    { label: "Journal Club", href: "#journal-club" },
-    { label: "X (Twitter)", href: "#" },
-    { label: "LinkedIn", href: "#" },
+    { label: "Careers", href: "#/careers" },
+    { label: "Journal Club", href: "#/journal-club" },
+    { label: "X (Twitter)", href: "https://x.com/i14labs" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/i14-ai/" },
   ],
 };
 

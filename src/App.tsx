@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ProblemSolution from "@/components/ProblemSolution";
@@ -5,61 +6,76 @@ import Platform from "@/components/Platform";
 import FeatureDeepDive from "@/components/FeatureDeepDive";
 import Security from "@/components/Security";
 import Team from "@/components/Team";
+import Research from "@/components/Research";
 import ClosingCTA from "@/components/ClosingCTA";
-import Careers from "@/components/Careers";
-import JournalClub from "@/components/JournalClub";
+import CareersPage from "@/components/CareersPage";
+import JournalClubPage from "@/components/JournalClubPage";
 import Footer from "@/components/Footer";
 
-// Section order mirrors i14-site-map.tex.
-// Blank map sections (Social proof, News & Research) are intentionally not mounted.
+// Tiny hash-based router.
+//   - "#/careers"       -> Careers subpage
+//   - "#/journal-club"  -> Journal Club subpage
+//   - anything else (incl. "#platform", "#how-we-work", "")  -> main page
+function useHashRoute() {
+  const get = () =>
+    typeof window === "undefined" ? "" : window.location.hash;
+  const [hash, setHash] = useState(get);
+  useEffect(() => {
+    const onChange = () => setHash(get());
+    window.addEventListener("hashchange", onChange);
+    return () => window.removeEventListener("hashchange", onChange);
+  }, []);
+  return hash;
+}
+
+function MainPage() {
+  return (
+    <>
+      <Hero />
+      <ProblemSolution />
+      <section id="platform">
+        <Platform />
+      </section>
+      <section id="how-we-work">
+        <FeatureDeepDive />
+      </section>
+      <Security />
+      <section id="team">
+        <Team />
+      </section>
+      <section id="research">
+        <Research />
+      </section>
+      <ClosingCTA />
+    </>
+  );
+}
 
 export default function App() {
+  const hash = useHashRoute();
+  const isCareers = hash.startsWith("#/careers");
+  const isJournalClub = hash.startsWith("#/journal-club");
+
+  // Scroll to top on subpage entry / Home click. (In-page anchor clicks
+  // like #platform are handled natively by the browser.)
+  useEffect(() => {
+    if (isCareers || isJournalClub || hash === "" || hash === "#") {
+      window.scrollTo(0, 0);
+    }
+  }, [hash, isCareers, isJournalClub]);
+
   return (
     <>
       <Navbar />
       <main>
-        {/* 1. Hero */}
-        <Hero />
-
-        {/* 2. Social proof — blank in the map */}
-
-        {/* 3. Problem -> Solution */}
-        <section id="section-2">
-          <ProblemSolution />
-        </section>
-
-        {/* 4. The Platform */}
-        <section id="section-3">
-          <Platform />
-        </section>
-
-        {/* 5. Feature deep-dive + How We Work */}
-        <section id="section-4">
-          <FeatureDeepDive />
-        </section>
-
-        {/* 6. Security & governance */}
-        <Security />
-
-        {/* 7. Team */}
-        <section id="team">
-          <Team />
-        </section>
-
-        {/* 8. News & Research — blank in the map */}
-
-        {/* 9. Closing CTA */}
-        <ClosingCTA />
-
-        {/* Separate pages */}
-        <section id="careers">
-          <Careers />
-        </section>
-        <section id="journal-club">
-          <JournalClub />
-        </section>
+        {isCareers ? (
+          <CareersPage />
+        ) : isJournalClub ? (
+          <JournalClubPage />
+        ) : (
+          <MainPage />
+        )}
       </main>
-      {/* 10. Footer */}
       <Footer />
     </>
   );

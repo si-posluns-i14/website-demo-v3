@@ -1,9 +1,11 @@
-import { featureDeepDive } from "@/content.config";
+import { featureDeepDive, sectionLabels } from "@/content.config";
+import SectionLabel from "./SectionLabel";
 
 export default function FeatureDeepDive() {
   const [lead, ...rest] = featureDeepDive.paragraphs;
   return (
     <div className="mx-auto max-w-3xl px-4 py-24">
+      <SectionLabel>{sectionLabels.howWeWork}</SectionLabel>
       <p className="text-xl font-medium leading-snug tracking-tight md:text-2xl">
         {lead}
       </p>

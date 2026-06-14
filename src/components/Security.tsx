@@ -1,8 +1,10 @@
-import { security } from "@/content.config";
+import { security, sectionLabels } from "@/content.config";
+import SectionLabel from "./SectionLabel";
 
 export default function Security() {
   return (
     <div className="mx-auto max-w-layout px-4 py-24">
+      <SectionLabel>{sectionLabels.security}</SectionLabel>
       <div className="rounded-2xl bg-teal p-10 text-white">
         <div className="grid gap-8 md:grid-cols-3">
           {security.blocks.map((b) => (

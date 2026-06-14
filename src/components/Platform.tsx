@@ -1,8 +1,10 @@
-import { platform } from "@/content.config";
+import { platform, sectionLabels } from "@/content.config";
+import SectionLabel from "./SectionLabel";
 
 export default function Platform() {
   return (
     <div className="mx-auto max-w-layout px-4 py-24">
+      <SectionLabel>{sectionLabels.platform}</SectionLabel>
       <div className="grid gap-6 md:grid-cols-3">
         {platform.steps.map((s, i) => (
           <div

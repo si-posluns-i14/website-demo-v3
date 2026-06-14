@@ -2,7 +2,7 @@ import { careers } from "@/content.config";
 
 export default function Careers() {
   return (
-    <div className="mx-auto max-w-layout px-4 py-24">
+    <div className="py-12">
       <h2 className="text-3xl font-semibold tracking-tight">{careers.title}</h2>
       <p className="mt-4 max-w-2xl text-ink/60">{careers.intro}</p>
 
